@@ -167,14 +167,20 @@ nav{
 .search-box input::-webkit-search-cancel-button{cursor:pointer;}
 .collection-count{display:flex;align-items:baseline;gap:7px;white-space:nowrap;color:var(--text-light);font-size:13px;}
 .collection-count strong{font-size:22px;color:#398fca;font-weight:700;}
-.difficulty-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;}
-.filter-chip{
-  padding:6px 13px;border:1px solid #e1e7ec;border-radius:18px;background:#fff;
-  color:#778694;font:inherit;font-size:12px;line-height:1.4;cursor:pointer;
-  transition:color .18s,border-color .18s,background .18s;
+.difficulty-filters{
+  display:flex;flex-wrap:wrap;gap:4px;width:fit-content;max-width:100%;
+  padding:4px;margin:0 0 20px;border:1px solid #e2e8ee;border-radius:10px;background:#edf2f6;
 }
-.filter-chip:hover{border-color:#a8d1ed;color:#348ac2;}
-.filter-chip[aria-pressed="true"]{border-color:#b9def6;background:#edf7ff;color:#1683cb;font-weight:600;}
+.filter-chip{
+  padding:6px 12px;border:0;border-radius:6px;background:transparent;
+  color:#667786;font:inherit;font-size:12px;font-weight:500;line-height:1.4;cursor:pointer;
+  transition:color .16s,background .16s,box-shadow .16s;
+}
+.filter-chip:hover{background:rgba(255,255,255,.66);color:#1683cb;}
+.filter-chip:focus-visible{outline:2px solid rgba(15,143,255,.4);outline-offset:2px;}
+.filter-chip[aria-pressed="true"]{
+  background:#fff;color:#0f7fcc;font-weight:600;box-shadow:0 1px 4px rgba(32,61,85,.13);
+}
 .collection-hint{margin:-6px 0 18px;color:#8a98a5;font-size:12px;}
 
 /* ── 题目列表 ── */
@@ -194,15 +200,21 @@ nav{
 .problem-item .p-title{flex:1;font-size:16px;}
 .problem-arrow{color:#9aabb9;font-size:17px;transition:transform .15s,color .15s;}
 .problem-item:hover .problem-arrow{color:var(--blue);transform:translate(2px,-2px);}
-.difficulty{font-size:12px;padding:2px 10px;border-radius:10px;white-space:nowrap;}
-.diff-入门{background:#f0f9eb;color:#67c23a;}
-.diff-普及−{background:#f0f9eb;color:#67c23a;}
-.diff-普及{background:#e8f6ee;color:#40b26b;}
-.diff-普及+{background:#fdf6ec;color:#e6a23c;}
-.diff-提高{background:#fef0f0;color:#f56c6c;}
-.diff-提高+{background:#fef0f0;color:#e05c5c;}
-.diff-省选{background:#f4f0fb;color:#8e5cd9;}
-.diff-NOI{background:#f4f0fb;color:#7c3fd4;}
+.difficulty{
+  --difficulty-color:#7b8a99;
+  display:inline-flex;align-items:center;gap:6px;padding:3px 8px;
+  border:1px solid #e4eaf0;border-radius:5px;background:#f7f9fb;color:#536273;
+  font-size:11px;font-weight:600;line-height:1.5;white-space:nowrap;
+}
+.difficulty::before{content:"";width:5px;height:5px;flex:0 0 auto;border-radius:2px;background:var(--difficulty-color);}
+.diff-入门{--difficulty-color:#e25858;}
+.diff-普及−{--difficulty-color:#e9953f;}
+.diff-普及{--difficulty-color:#d6b22e;}
+.diff-普及\+{--difficulty-color:#52ad68;}
+.diff-提高{--difficulty-color:#2ca5a5;}
+.diff-提高\+{--difficulty-color:#398fe5;}
+.diff-省选{--difficulty-color:#8a67c7;}
+.diff-NOI{--difficulty-color:#6546a3;}
 
 /* ── 成员 ── */
 .member-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:20px;}
@@ -284,10 +296,12 @@ footer a{color:var(--blue);}
   .search-box{height:42px;}
   .collection-count{gap:4px;font-size:11px;}
   .collection-count strong{font-size:20px;}
+  .difficulty-filters{gap:3px;}
+  .filter-chip{padding:6px;}
   .problem-item{gap:10px;padding:13px 12px;}
   .problem-item .p-title{font-size:14px;}
   .pid{padding:3px 7px;font-size:12px;}
-  .difficulty{padding:2px 8px;font-size:11px;}
+  .difficulty{gap:5px;padding:3px 7px;font-size:11px;}
   .member-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;}
   .member-card{padding:22px 14px;}
   .modal{padding:34px 24px 28px;}

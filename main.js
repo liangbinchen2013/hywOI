@@ -155,7 +155,8 @@ function renderProblems(){
   let activeDifficulty = "全部";
 
   if(filters){
-    const difficulties = ["全部", ...new Set(problems.map(problem => problem.difficulty))];
+    const difficultyOrder = ["入门", "普及−", "普及", "普及+", "提高", "提高+", "省选", "NOI"];
+    const difficulties = ["全部", ...difficultyOrder.filter(difficulty => problems.some(problem => problem.difficulty === difficulty))];
     filters.innerHTML = difficulties.map(difficulty =>
       `<button class="filter-chip" type="button" data-difficulty="${difficulty}" aria-pressed="${difficulty === activeDifficulty}">${difficulty}</button>`
     ).join("");
