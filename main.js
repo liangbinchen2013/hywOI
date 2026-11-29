@@ -1,5 +1,47 @@
 // 渲染逻辑：首页介绍（Markdown）、题目列表、成员卡片、成员详情弹窗
 
+const root = document.documentElement;
+const themeToggle = document.getElementById("theme-toggle");
+const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
+
+function readSavedTheme(){
+  try {
+    const theme = localStorage.getItem("hywoi-theme");
+    return theme === "dark" || theme === "light" ? theme : null;
+  } catch {
+    return null;
+  }
+}
+
+function updateThemeControl(){
+  if(!themeToggle) return;
+  const dark = root.dataset.theme === "dark";
+  const label = dark ? "切换到亮色模式" : "切换到暗色模式";
+  themeToggle.setAttribute("aria-label", label);
+  themeToggle.setAttribute("title", label);
+  themeToggle.setAttribute("aria-pressed", String(dark));
+}
+
+function applyTheme(theme, persist = false){
+  root.dataset.theme = theme;
+  if(persist){
+    try {
+      localStorage.setItem("hywoi-theme", theme);
+    } catch {}
+  }
+  updateThemeControl();
+}
+
+applyTheme(root.dataset.theme === "dark" ? "dark" : "light");
+if(themeToggle){
+  themeToggle.addEventListener("click", () => {
+    applyTheme(root.dataset.theme === "dark" ? "light" : "dark", true);
+  });
+}
+systemTheme.addEventListener("change", event => {
+  if(!readSavedTheme()) applyTheme(event.matches ? "dark" : "light");
+});
+
 function avatarColor(m){ return m.color || "#0f8fff"; }
 
 /* ── 轻量 Markdown 渲染 ──

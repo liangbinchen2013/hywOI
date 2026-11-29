@@ -4,18 +4,33 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>成员 - hywOI</title>
+<script>
+  try {
+    const savedTheme = localStorage.getItem("hywoi-theme");
+    document.documentElement.dataset.theme = savedTheme === "dark" || savedTheme === "light" ? savedTheme : (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  } catch {
+    document.documentElement.dataset.theme = "light";
+  }
+</script>
+<link rel="icon" type="image/png" href="../assets/logo.png">
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
 
 <nav>
   <div class="nav-inner">
-    <a class="logo" href="../index.html">hyw<span>OI</span></a>
+    <a class="logo" href="../index.html" aria-label="hywOI 首页">
+      <img class="logo-image" src="../assets/logo.png" alt="hywOI" width="36" height="36">
+    </a>
     <div class="nav-links">
       <a href="../index.html">首页</a>
       <a href="../problems/index.html">题目</a>
       <a href="../members/index.html" class="active">成员</a>
     </div>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换到暗色模式" title="切换到暗色模式">
+      <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/></svg>
+      <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/></svg>
+    </button>
   </div>
 </nav>
 
